@@ -1,0 +1,19 @@
+function minSubArrayLen(target, nums) {
+  let left = 0;
+  let sum = 0;
+  let minLength = Infinity;
+
+  for (let right = 0; right < nums.length; right++) {
+    sum += nums[right];           // expand window
+
+    while (sum >= target) {       // condition satisfied
+      minLength = Math.min(minLength, right - left + 1);
+      sum -= nums[left];          // shrink window
+      left++;
+    }
+  }
+
+  return minLength === Infinity ? 0 : minLength;
+}
+
+console.log(minSubArrayLen(7, [2,3,1,2,4,3])); // 2
